@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Non-Fiction Practice</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.2em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.1em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 30px;
+            background: #ecf0f1;
+            padding: 5px;
+            border-radius: 12px;
+        }
+        
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            color: #7f8c8d;
+        }
+        
+        .tab.active {
+            background: #3498db;
+            color: white;
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        }
+        
+        .tab:hover:not(.active) {
+            background: #bdc3c7;
+            color: #2c3e50;
+        }
+        
+        .activity-section {
+            display: none;
+        }
+        
+        .activity-section.active {
+            display: block;
+        }
+        
+        .passage-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 3px solid #e9ecef;
+        }
+        
+        .passage-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .passage-text {
+            line-height: 1.8;
+            font-size: 1.1em;
+            color: #2c3e50;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border: 2px solid #dee2e6;
+        }
+        
+        .question-section {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+        
+        .question-title {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #856404;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            padding: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .option:hover {
+            border-color: #3498db;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .option.selected {
+            border-color: #27ae60;
+            background: #d5edda;
+            color: #155724;
+        }
+        
+        .option.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .info-sorting {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 20px;
+        }
+        
+        .info-column {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 300px;
+            border: 3px dashed #dee2e6;
+            transition: all 0.3s ease;
+        }
+        
+        .important-column {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+        
+        .interesting-column {
+            border-color: #ffc107;
+            background: #fff3cd;
+        }
+        
+        .column-title {
+            font-size: 1.3em;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        
+        .important-title {
+            background: #28a745;
+            color: white;
+        }
+        
+        .interesting-title {
+            background: #ffc107;
+            color: #856404;
+        }
+        
+        .info-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+            padding: 15px;
+            background: #e9ecef;
+            border-radius: 10px;
+        }
+        
+        .info-item {
+            background: white;
+            border: 2px solid #6c757d;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: move;
+            user-select: none;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .info-item.dragging {
+            opacity: 0.6;
+            transform: rotate(5deg);
+        }
+        
+        .dropped-item {
+            margin-bottom: 10px;
+            animation: dropIn 0.5s ease;
+        }
+        
+        @keyframes dropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #c3e6cb;
+        }
+        
+        .feedback.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+        
+        .check-button {
+            background: #28a745;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 25px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .check-button:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+        
+        .check-button:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .reset-button {
+            background: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 1em;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.3s ease;
+        }
+        
+        .reset-button:hover {
+            background: #5a6268;
+        }
+        
+        .score-display {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+        
+        .instructions {
+            background: #e3f2fd;
+            border: 2px solid #2196f3;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .instructions-title {
+            font-weight: bold;
+            color: #1976d2;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .info-sorting {
+                grid-template-columns: 1fr;
+            }
+            
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Non-Fiction Detective</h1>
+            <p class="subtitle">Practice identifying text structures and sorting information!</p>
+        </div>
+        
+        <div class="score-display">
+            <span id="score">Score: 0/0</span>
+            <span style="margin-left: 20px;">Streak: <span id="streak">0</span></span>
+        </div>
+        
+        <div class="tabs">
+            <button class="tab active" onclick="showActivity('structure')">📖 Text Structure Detective</button>
+            <button class="tab" onclick="showActivity('sorting')">🎯 Information Sorter</button>
+        </div>
+        
+        <!-- Text Structure Activity -->
+        <div id="structure-activity" class="activity-section active">
+            <div class="instructions">
+                <div class="instructions-title">
+                    📋 Instructions:
+                </div>
+                Read each passage and identify what text structure the author used to organize the information.
+            </div>
+            
+            <div class="passage-container">
+                <div class="passage-title" id="structure-title">Passage 1</div>
+                <div class="passage-text" id="structure-text">Loading...</div>
+            </div>
+            
+            <div class="question-section">
+                <div class="question-title">
+                    🤔 What text structure did the author use?
+                </div>
+                <div class="options-grid" id="structure-options">
+                    <!-- Options will be populated by JavaScript -->
+                </div>
+                <button class="check-button" onclick="checkStructureAnswer()" id="structure-check">Check Answer</button>
+                <button class="reset-button" onclick="nextStructureQuestion()">Next Question</button>
+                <div class="feedback" id="structure-feedback"></div>
+            </div>
+        </div>
+        
+        <!-- Information Sorting Activity -->
+        <div id="sorting-activity" class="activity-section">
+            <div class="instructions">
+                <div class="instructions-title">
+                    📋 Instructions:
+                </div>
+                Read the passage, then drag the information pieces to the correct category: Important (main ideas/key facts) or Interesting (fun details/extra info).
+            </div>
+            
+            <div class="passage-container">
+                <div class="passage-title" id="sorting-title">Passage 1</div>
+                <div class="passage-text" id="sorting-text">Loading...</div>
+            </div>
+            
+            <div class="info-items" id="info-items">
+                <!-- Information items will be populated by JavaScript -->
+            </div>
+            
+            <div class="info-sorting">
+                <div class="info-column important-column" id="important-column" ondrop="drop(event, 'important')" ondragover="allowDrop(event)">
+                    <div class="column-title important-title">🎯 IMPORTANT Information</div>
+                    <p style="text-align: center; color: #155724; font-size: 0.9em; margin-bottom: 20px;">
+                        Main ideas, key facts, essential details
+                    </p>
+                </div>
+                <div class="info-column interesting-column" id="interesting-column" ondrop="drop(event, 'interesting')" ondragover="allowDrop(event)">
+                    <div class="column-title interesting-title">✨ INTERESTING Information</div>
+                    <p style="text-align: center; color: #856404; font-size: 0.9em; margin-bottom: 20px;">
+                        Fun facts, extra details, cool but not essential
+                    </p>
+                </div>
+            </div>
+            
+            <button class="check-button" onclick="checkSortingAnswer()" id="sorting-check">Check Answer</button>
+            <button class="reset-button" onclick="nextSortingQuestion()">Next Question</button>
+            <div class="feedback" id="sorting-feedback"></div>
+        </div>
+    </div>
+
+    <script>
+        let currentStructureQuestion = 0;
+        let currentSortingQuestion = 0;
+        let score = 0;
+        let totalQuestions = 0;
+        let streak = 0;
+        let selectedStructureAnswer = null;
+        
+        const structureQuestions = [
+            {
+                title: "The Life Cycle of a Butterfly",
+                text: "First, an adult butterfly lays eggs on a leaf. After a few days, tiny caterpillars hatch from the eggs and begin eating the leaf. Next, each caterpillar grows larger and larger until it forms a hard shell around itself called a chrysalis. Finally, after about two weeks, a beautiful adult butterfly emerges from the chrysalis, ready to start the cycle all over again.",
+                correct: "Sequence/Chronological",
+                options: ["Compare/Contrast", "Sequence/Chronological", "Cause/Effect", "Problem/Solution", "Description"]
+            },
+            {
+                title: "Polar Bears vs. Brown Bears",
+                text: "Polar bears and brown bears are both large, powerful animals, but they live very different lives. Both types of bears are excellent swimmers and have thick fur to keep warm. However, polar bears live in the frozen Arctic and have white fur to blend in with snow, while brown bears live in forests and have brown fur to blend with trees. Polar bears mainly eat seals, but brown bears eat fish, berries, and small animals.",
+                correct: "Compare/Contrast",
+                options: ["Compare/Contrast", "Sequence/Chronological", "Cause/Effect", "Problem/Solution", "Description"]
+            },
+            {
+                title: "Why Coral Reefs Are Dying",
+                text: "Ocean temperatures have been rising due to climate change. As a result, coral reefs around the world are experiencing something called coral bleaching. When water gets too warm, the coral animals kick out the tiny algae that live inside them and help them stay healthy. Consequently, the coral turns white and often dies. This has led to the destruction of many beautiful reef ecosystems.",
+                correct: "Cause/Effect",
+                options: ["Compare/Contrast", "Sequence/Chronological", "Cause/Effect", "Problem/Solution", "Description"]
+            },
+            {
+                title: "Saving Our School's Water",
+                text: "Our school was wasting thousands of gallons of water every month through leaky faucets and running toilets. The maintenance costs were getting expensive, and we weren't being good environmental citizens. To solve this problem, the school installed new low-flow faucets and fixed all the leaks. Students also started a 'Water Watchers' club to report drips and remind classmates to turn off taps. These solutions cut our water usage by 40% in just three months.",
+                correct: "Problem/Solution",
+                options: ["Compare/Contrast", "Sequence/Chronological", "Cause/Effect", "Problem/Solution", "Description"]
+            },
+            {
+                title: "The Amazing Amazon Rainforest",
+                text: "The Amazon rainforest is Earth's largest tropical rainforest, covering over 2 million square miles across South America. This incredible ecosystem is home to more than 400 billion trees and over 40,000 different plant species. The forest has multiple layers: the emergent layer reaches 200 feet high, the canopy forms a thick green roof, the understory is darker and cooler, and the forest floor is covered with decomposing leaves. Millions of animals live here, including colorful parrots, jaguars, monkeys, and thousands of insect species.",
+                correct: "Description",
+                options: ["Compare/Contrast", "Sequence/Chronological", "Cause/Effect", "Problem/Solution", "Description"]
+            }
+        ];
+        
+        const sortingQuestions = [
+            {
+                title: "Emperor Penguins of Antarctica",
+                text: "Emperor penguins are the largest penguins in the world, standing up to 4 feet tall. They live in Antarctica, the coldest place on Earth, where temperatures can drop to -40°F. These amazing birds can hold their breath for up to 20 minutes while diving for fish. During the harsh winter, male penguins keep their eggs warm by balancing them on their feet under a flap of skin. Penguins have been known to slide on their bellies, which scientists call 'tobogganing.' A group of penguins is called a 'waddle' when they're on land and a 'raft' when they're in the water. Emperor penguins can dive deeper than 1,800 feet to catch fish, squid, and krill.",
+                items: [
+                    {text: "Emperor penguins are the largest penguins in the world", type: "important"},
+                    {text: "They live in Antarctica where temperatures reach -40°F", type: "important"},
+                    {text: "A group of penguins is called a 'waddle' on land", type: "interesting"},
+                    {text: "They can hold their breath for 20 minutes while diving", type: "important"},
+                    {text: "Male penguins keep eggs warm on their feet", type: "important"},
+                    {text: "Penguins slide on their bellies called 'tobogganing'", type: "interesting"},
+                    {text: "They dive over 1,800 feet deep to catch food", type: "important"}
+                ]
+            },
+            {
+                title: "The Internet: Connecting the World",
+                text: "The Internet is a global network that connects billions of computers around the world, allowing people to share information instantly. It was originally created by the U.S. military in the 1960s as a way to communicate during emergencies. Today, over 4.9 billion people use the Internet daily for school, work, and entertainment. The first email was sent in 1971, and it just said 'QWERTYUIOP.' The Internet travels through underwater cables that stretch across ocean floors. If you printed out the entire Internet, it would require about 136 billion sheets of paper. The '@' symbol in email addresses was chosen because it was the only symbol available on old keyboards that wasn't used for anything else.",
+                items: [
+                    {text: "The Internet connects billions of computers worldwide", type: "important"},
+                    {text: "Over 4.9 billion people use it daily", type: "important"},
+                    {text: "It was created by the U.S. military in the 1960s", type: "important"},
+                    {text: "The first email just said 'QWERTYUIOP'", type: "interesting"},
+                    {text: "People use it for school, work, and entertainment", type: "important"},
+                    {text: "The '@' symbol was chosen because it was unused", type: "interesting"},
+                    {text: "Printing the Internet would need 136 billion papers", type: "interesting"}
+                ]
+            }
+        ];
+        
+        function showActivity(activity) {
+            // Update tabs
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            // Update sections
+            document.querySelectorAll('.activity-section').forEach(section => section.classList.remove('active'));
+            document.getElementById(activity + '-activity').classList.add('active');
+            
+            // Load first question for the activity
+            if (activity === 'structure') {
+                loadStructureQuestion();
+            } else {
+                loadSortingQuestion();
+            }
+        }
+        
+        function loadStructureQuestion() {
+            const question = structureQuestions[currentStructureQuestion];
+            document.getElementById('structure-title').textContent = question.title;
+            document.getElementById('structure-text').textContent = question.text;
+            
+            const optionsContainer = document.getElementById('structure-options');
+            optionsContainer.innerHTML = '';
+            
+            question.options.forEach(option => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                optionDiv.textContent = option;
+                optionDiv.onclick = () => selectStructureAnswer(optionDiv, option);
+                optionsContainer.appendChild(optionDiv);
+            });
+            
+            // Reset state
+            selectedStructureAnswer = null;
+            document.getElementById('structure-check').disabled = true;
+            document.getElementById('structure-feedback').style.display = 'none';
+        }
+        
+        function selectStructureAnswer(element, answer) {
+            // Remove previous selection
+            document.querySelectorAll('#structure-options .option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Select new answer
+            element.classList.add('selected');
+            selectedStructureAnswer = answer;
+            document.getElementById('structure-check').disabled = false;
+        }
+        
+        function checkStructureAnswer() {
+            if (!selectedStructureAnswer) return;
+            
+            const question = structureQuestions[currentStructureQuestion];
+            const feedback = document.getElementById('structure-feedback');
+            const isCorrect = selectedStructureAnswer === question.correct;
+            
+            totalQuestions++;
+            
+            if (isCorrect) {
+                score++;
+                streak++;
+                feedback.className = 'feedback correct';
+                feedback.textContent = `✅ Correct! This passage uses ${question.correct} structure. Great job identifying the signal words and organization pattern!`;
+            } else {
+                streak = 0;
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `❌ Not quite. This passage uses ${question.correct} structure. Look for signal words like "first," "next," "finally" for sequence, or "both," "however," "different" for compare/contrast.`;
+                
+                // Mark incorrect options
+                document.querySelectorAll('#structure-options .option').forEach(opt => {
+                    if (opt.textContent === selectedStructureAnswer) {
+                        opt.classList.add('incorrect');
+                    } else if (opt.textContent === question.correct) {
+                        opt.classList.add('selected');
+                    }
+                });
+            }
+            
+            feedback.style.display = 'block';
+            updateScore();
+        }
+        
+        function nextStructureQuestion() {
+            currentStructureQuestion = (currentStructureQuestion + 1) % structureQuestions.length;
+            loadStructureQuestion();
+        }
+        
+        function loadSortingQuestion() {
+            const question = sortingQuestions[currentSortingQuestion];
+            document.getElementById('sorting-title').textContent = question.title;
+            document.getElementById('sorting-text').textContent = question.text;
+            
+            const itemsContainer = document.getElementById('info-items');
+            itemsContainer.innerHTML = '';
+            
+            // Shuffle items for variety
+            const shuffledItems = [...question.items].sort(() => Math.random() - 0.5);
+            
+            shuffledItems.forEach((item, index) => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'info-item';
+                itemDiv.textContent = item.text;
+                itemDiv.draggable = true;
+                itemDiv.id = `item-${index}`;
+                itemDiv.dataset.type = item.type;
+                itemDiv.ondragstart = drag;
+                itemsContainer.appendChild(itemDiv);
+            });
+            
+            // Clear columns
+            document.getElementById('important-column').innerHTML = `
+                <div class="column-title important-title">🎯 IMPORTANT Information</div>
+                <p style="text-align: center; color: #155724; font-size: 0.9em; margin-bottom: 20px;">
+                    Main ideas, key facts, essential details
+                </p>
+            `;
+            document.getElementById('interesting-column').innerHTML = `
+                <div class="column-title interesting-title">✨ INTERESTING Information</div>
+                <p style="text-align: center; color: #856404; font-size: 0.9em; margin-bottom: 20px;">
+                    Fun facts, extra details, cool but not essential
+                </p>
+            `;
+            
+            document.getElementById('sorting-feedback').style.display = 'none';
+        }
+        
+        function drag(ev) {
+            ev.dataTransfer.setData("text", ev.target.id);
+            ev.target.classList.add('dragging');
+        }
+        
+        function allowDrop(ev) {
+            ev.preventDefault();
+        }
+        
+        function drop(ev, columnType) {
+            ev.preventDefault();
+            const data = ev.dataTransfer.getData("text");
+            const draggedElement = document.getElementById(data);
+            
+            if (draggedElement) {
+                draggedElement.classList.remove('dragging');
+                draggedElement.classList.add('dropped-item');
+                ev.currentTarget.appendChild(draggedElement);
+            }
+        }
+        
+        function checkSortingAnswer() {
+            const question = sortingQuestions[currentSortingQuestion];
+            const importantColumn = document.getElementById('important-column');
+            const interestingColumn = document.getElementById('interesting-column');
+            
+            let correct = 0;
+            let total = question.items.length;
+            
+            // Check important column
+            const importantItems = importantColumn.querySelectorAll('.info-item');
+            importantItems.forEach(item => {
+                if (item.dataset.type === 'important') {
+                    correct++;
+                    item.style.borderColor = '#28a745';
+                    item.style.backgroundColor = '#d4edda';
+                } else {
+                    item.style.borderColor = '#dc3545';
+                    item.style.backgroundColor = '#f8d7da';
+                }
+            });
+            
+            // Check interesting column
+            const interestingItems = interestingColumn.querySelectorAll('.info-item');
+            interestingItems.forEach(item => {
+                if (item.dataset.type === 'interesting') {
+                    correct++;
+                    item.style.borderColor = '#ffc107';
+                    item.style.backgroundColor = '#fff3cd';
+                } else {
+                    item.style.borderColor = '#dc3545';
+                    item.style.backgroundColor = '#f8d7da';
+                }
+            });
+            
+            const feedback = document.getElementById('sorting-feedback');
+            totalQuestions++;
+            
+            if (correct === total) {
+                score++;
+                streak++;
+                feedback.className = 'feedback correct';
+                feedback.textContent = `🎉 Perfect! You correctly sorted all ${total} pieces of information. Important information includes main ideas and key facts, while interesting information includes fun details that add flavor but aren't essential.`;
+            } else {
+                streak = 0;
+                feedback.className = 'feedback incorrect';
+                feedback.textContent = `Good try! You got ${correct} out of ${total} correct. Remember: Important = main ideas, key facts, essential details. Interesting = fun facts, extra details, cool but not essential information.`;
+            }
+            
+            feedback.style.display = 'block';
+            updateScore();
+        }
+        
+        function nextSortingQuestion() {
+            currentSortingQuestion = (currentSortingQuestion + 1) % sortingQuestions.length;
+            loadSortingQuestion();
+        }
+        
+        function updateScore() {
+            document.getElementById('score').textContent = `Score: ${score}/${totalQuestions}`;
+            document.getElementById('streak').textContent = streak;
+        }
+        
+        // Initialize the first activity
+        loadStructureQuestion();
+    </script>
+</body>
+</html>

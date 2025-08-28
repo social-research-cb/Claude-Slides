@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evidence & Support</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #d299c2 0%, #fef9d7 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .evidence-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .evidence-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #27ae60;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .evidence-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(39, 174, 96, 0.1) 0%, transparent 70%);
+            transition: all 0.3s ease;
+        }
+        
+        .evidence-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .evidence-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+        
+        .card-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .icon {
+            font-size: 1.8em;
+        }
+        
+        .description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .example-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .claim-box {
+            background: #fff3e0;
+            border: 2px solid #ff9800;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .claim-label {
+            font-weight: bold;
+            color: #e65100;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        
+        .evidence-box {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .evidence-label {
+            font-weight: bold;
+            color: #2e7d32;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        
+        .stat-showcase {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin: 15px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+        
+        .stat-context {
+            font-size: 0.6em;
+            margin-top: 10px;
+            opacity: 0.9;
+            font-weight: normal;
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .example-item {
+            background: white;
+            border: 2px solid #ecf0f1;
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .example-item:hover {
+            border-color: #27ae60;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .example-type {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .example-text {
+            color: #2c3e50;
+            line-height: 1.5;
+            font-style: italic;
+        }
+        
+        .fact-vs-opinion {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .fact-side {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .opinion-side {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .side-title {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+        }
+        
+        .fact-title {
+            color: #2e7d32;
+        }
+        
+        .opinion-title {
+            color: #c62828;
+        }
+        
+        .side-examples {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        
+        .side-examples li {
+            background: white;
+            padding: 8px 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+        
+        .expert-quote {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            position: relative;
+        }
+        
+        .quote-marks {
+            font-size: 3em;
+            color: #9c27b0;
+            opacity: 0.3;
+            position: absolute;
+            top: -10px;
+            left: 15px;
+        }
+        
+        .quote-text {
+            font-style: italic;
+            font-size: 1.1em;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-attribution {
+            text-align: right;
+            font-weight: bold;
+            color: #7b1fa2;
+            font-size: 0.9em;
+        }
+        
+        .writing-tips {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tips-title {
+            font-weight: bold;
+            color: #d68910;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tip-list {
+            color: #555;
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .tip-list li {
+            margin-bottom: 5px;
+        }
+        
+        @media (max-width: 768px) {
+            .evidence-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .fact-vs-opinion {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📊 Evidence & Support</h1>
+            <p class="subtitle">Using facts, statistics, examples, and expert quotes to prove your points</p>
+        </div>
+        
+        <div class="evidence-grid">
+            <div class="evidence-card">
+                <h3 class="card-title">
+                    <span class="icon">📈</span>
+                    Statistics & Numbers
+                </h3>
+                <p class="description">Use specific numbers, percentages, and data to make your arguments more convincing and concrete.</p>
+                <div class="example-container">
+                    <div class="claim-box">
+                        <div class="claim-label">Claim Without Evidence:</div>
+                        <div>"Many kids don't get enough sleep."</div>
+                    </div>
+                    <div class="evidence-box">
+                        <div class="evidence-label">Claim WITH Statistical Evidence:</div>
+                        <div>"According to the Sleep Foundation, 73% of high school students get less than 8 hours of sleep per night, which is below the recommended amount for healthy brain development."</div>
+                    </div>
+                    <div class="stat-showcase">
+                        90%
+                        <div class="stat-context">of plastic ever made has never been recycled</div>
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Always cite where your statistics came from</li>
+                        <li>Use recent data (within the last 2-3 years when possible)</li>
+                        <li>Make sure statistics directly support your main point</li>
+                        <li>Round complex numbers to make them easier to understand</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="evidence-card">
+                <h3 class="card-title">
+                    <span class="icon">💡</span>
+                    Specific Examples
+                </h3>
+                <p class="description">Use real-world examples, case studies, and concrete instances to illustrate your points and make abstract ideas clear.</p>
+                <div class="example-container">
+                    <div class="examples-grid">
+                        <div class="example-item">
+                            <div class="example-type">📍 Real Place Example:</div>
+                            <div class="example-text">"In Costa Rica, protecting rainforests has actually helped the economy grow. Since 1985, the country has doubled its forest cover while also doubling its GDP."</div>
+                        </div>
+                        <div class="example-item">
+                            <div class="example-type">🏆 Success Story Example:</div>
+                            <div class="example-text">"When Malala Yousafzai was just 15 years old, she was shot for advocating for girls' education. Instead of giving up, she became the youngest Nobel Prize winner and now helps millions of girls around the world go to school."</div>
+                        </div>
+                        <div class="example-item">
+                            <div class="example-type">🔬 Scientific Example:</div>
+                            <div class="example-text">"Scientists tested this theory by studying emperor penguins in Antarctica. They found that penguins huddle together in groups of up to 5,000 birds, rotating positions so everyone stays warm."</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Choose examples your readers can relate to or find interesting</li>
+                        <li>Use specific names, places, and details</li>
+                        <li>Explain how each example connects to your main point</li>
+                        <li>Use a variety of examples from different sources</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="evidence-card">
+                <h3 class="card-title">
+                    <span class="icon">🎓</span>
+                    Expert Quotes
+                </h3>
+                <p class="description">Include what experts, scientists, and authorities have said about your topic to add credibility to your writing.</p>
+                <div class="example-container">
+                    <div class="expert-quote">
+                        <div class="quote-marks">"</div>
+                        <div class="quote-text">Climate change is not just an environmental issue - it's a human rights issue. The people who are least responsible for causing it are suffering the most from its effects.</div>
+                        <div class="quote-attribution">- Dr. Jane Smith, Climate Scientist at NASA</div>
+                    </div>
+                    <div class="expert-quote">
+                        <div class="quote-marks">"</div>
+                        <div class="quote-text">Reading to children for just 15 minutes a day exposes them to 1.4 million more words per year than children who aren't read to at all.</div>
+                        <div class="quote-attribution">- American Academy of Pediatrics</div>
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Choose quotes from respected experts in the field</li>
+                        <li>Keep quotes short and directly related to your point</li>
+                        <li>Always include the person's name and credentials</li>
+                        <li>Introduce quotes with phrases like "According to..." or "Dr. X explains..."</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="evidence-card">
+                <h3 class="card-title">
+                    <span class="icon">⚖️</span>
+                    Facts vs. Opinions
+                </h3>
+                <p class="description">Learn to distinguish between facts (which can be proven) and opinions (which are personal beliefs) to use the right type of evidence.</p>
+                <div class="example-container">
+                    <div class="fact-vs-opinion">
+                        <div class="fact-side">
+                            <div class="side-title fact-title">✅ FACTS (Can be proven)</div>
+                            <ul class="side-examples">
+                                <li>The human heart beats about 100,000 times per day</li>
+                                <li>There are 8 planets in our solar system</li>
+                                <li>Water freezes at 32°F (0°C)</li>
+                                <li>The Great Wall of China is 13,000 miles long</li>
+                            </ul>
+                        </div>
+                        <div class="opinion-side">
+                            <div class="side-title opinion-title">❌ OPINIONS (Personal beliefs)</div>
+                            <ul class="side-examples">
+                                <li>Pizza is the best food ever</li>
+                                <li>Everyone should exercise more</li>
+                                <li>Math is harder than science</li>
+                                <li>Dogs make better pets than cats</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="claim-box">
+                        <div class="claim-label">Remember:</div>
+                        <div>Use facts as evidence to support your writing. Opinions can be your conclusions, but they need factual evidence to back them up!</div>
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Check if your "facts" can be verified from reliable sources</li>
+                        <li>Be honest about what's your opinion vs. what's proven</li>
+                        <li>Use phrases like "studies show" or "research proves" for facts</li>
+                        <li>Use "I believe" or "in my opinion" when stating personal views</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

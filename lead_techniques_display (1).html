@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lead Techniques</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .leads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .lead-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #f39c12;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .lead-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(243, 156, 18, 0.1) 0%, transparent 70%);
+            transition: all 0.3s ease;
+        }
+        
+        .lead-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .lead-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+        
+        .card-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .icon {
+            font-size: 1.8em;
+        }
+        
+        .description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .examples-container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .example-box {
+            background: white;
+            border: 2px solid #f39c12;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .example-label {
+            font-weight: bold;
+            color: #e67e22;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9em;
+            letter-spacing: 1px;
+        }
+        
+        .weak-example {
+            background: #ffebee;
+            border: 2px solid #f44336;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .weak-label {
+            color: #c62828;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .strong-example {
+            background: #e8f5e8;
+            border: 2px solid #4caf50;
+            padding: 15px;
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .strong-label {
+            color: #2e7d32;
+            font-weight: bold;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .example-text {
+            font-style: italic;
+            line-height: 1.5;
+            color: #2c3e50;
+        }
+        
+        .hook-showcase {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.1em;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        .writing-tips {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tips-title {
+            font-weight: bold;
+            color: #d68910;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tip-list {
+            color: #555;
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .tip-list li {
+            margin-bottom: 5px;
+        }
+        
+        .question-examples {
+            background: #e3f2fd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .question-item {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 4px solid #2196f3;
+            font-style: italic;
+            font-weight: 500;
+        }
+        
+        .fact-examples {
+            background: #f3e5f5;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        
+        .fact-item {
+            background: white;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border-left: 4px solid #9c27b0;
+            font-weight: 500;
+        }
+        
+        @media (max-width: 768px) {
+            .leads-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎣 Lead Techniques</h1>
+            <p class="subtitle">Powerful ways to hook your readers from the very first sentence</p>
+        </div>
+        
+        <div class="leads-grid">
+            <div class="lead-card">
+                <h3 class="card-title">
+                    <span class="icon">❓</span>
+                    Question Hooks
+                </h3>
+                <p class="description">Start with an interesting question that makes readers curious and want to keep reading to find the answer.</p>
+                <div class="examples-container">
+                    <div class="weak-example">
+                        <div class="weak-label">❌ Weak Lead:</div>
+                        <div class="example-text">"This report is about recycling."</div>
+                    </div>
+                    <div class="strong-example">
+                        <div class="strong-label">✅ Strong Question Hook:</div>
+                        <div class="example-text">"Did you know that the plastic bottle you throw away today could still be polluting the Earth 1,000 years from now?"</div>
+                    </div>
+                    <div class="question-examples">
+                        <strong>More Question Hook Examples:</strong>
+                        <div class="question-item">What would happen if all the bees disappeared tomorrow?</div>
+                        <div class="question-item">Have you ever wondered why the sky looks blue?</div>
+                        <div class="question-item">What if you could travel back in time to meet a dinosaur?</div>
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Make sure your question connects to your main topic</li>
+                        <li>Avoid questions with simple yes/no answers</li>
+                        <li>Use questions that make readers think or feel curious</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="lead-card">
+                <h3 class="card-title">
+                    <span class="icon">⚡</span>
+                    Amazing Facts
+                </h3>
+                <p class="description">Begin with a surprising, shocking, or incredible fact that grabs attention and makes readers say "Wow!"</p>
+                <div class="examples-container">
+                    <div class="weak-example">
+                        <div class="weak-label">❌ Weak Lead:</div>
+                        <div class="example-text">"Volcanoes are mountains that erupt."</div>
+                    </div>
+                    <div class="strong-example">
+                        <div class="strong-label">✅ Strong Fact Hook:</div>
+                        <div class="example-text">"Every single day, about 50 to 60 volcanoes around the world are erupting, spewing lava hot enough to melt copper coins in seconds!"</div>
+                    </div>
+                    <div class="fact-examples">
+                        <strong>More Amazing Fact Examples:</strong>
+                        <div class="fact-item">A single raindrop can contain up to one million bacteria!</div>
+                        <div class="fact-item">The human brain uses 20% of your body's total energy every day.</div>
+                        <div class="fact-item">Lightning strikes Earth about 100 times every second.</div>
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Choose facts that are genuinely surprising</li>
+                        <li>Make sure your fact relates to your topic</li>
+                        <li>Include specific numbers or details when possible</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="lead-card">
+                <h3 class="card-title">
+                    <span class="icon">🎬</span>
+                    Scene Setting
+                </h3>
+                <p class="description">Paint a picture with words that puts readers right in the middle of an exciting or important moment.</p>
+                <div class="examples-container">
+                    <div class="weak-example">
+                        <div class="weak-label">❌ Weak Lead:</div>
+                        <div class="example-text">"This is about polar bears in the Arctic."</div>
+                    </div>
+                    <div class="strong-example">
+                        <div class="strong-label">✅ Strong Scene Hook:</div>
+                        <div class="example-text">"The massive polar bear mother stands perfectly still on the edge of the melting ice, her two cubs huddled close behind her as she searches the empty Arctic waters for any sign of a seal."</div>
+                    </div>
+                    <div class="hook-showcase">
+                        "Imagine waking up tomorrow and discovering that gravity only worked half as strong as it does today - you could jump twice as high, but your breakfast would float off your plate!"
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Make scenarios relatable to your readers' lives</li>
+                        <li>Use "imagine," "what if," or "picture this"</li>
+                        <li>Connect the scenario clearly to your main topic</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="lead-card">
+                <h3 class="card-title">
+                    <span class="icon">📢</span>
+                    Bold Statements
+                </h3>
+                <p class="description">Make a strong, confident statement that challenges what readers might think or presents your topic in a powerful way.</p>
+                <div class="examples-container">
+                    <div class="weak-example">
+                        <div class="weak-label">❌ Weak Lead:</div>
+                        <div class="example-text">"Bullying is not good and people should stop it."</div>
+                    </div>
+                    <div class="strong-example">
+                        <div class="strong-label">✅ Strong Statement Hook:</div>
+                        <div class="example-text">"Every 7 minutes, a child somewhere in America decides they'd rather stay home sick than face another day of being bullied at school."</div>
+                    </div>
+                    <div class="hook-showcase">
+                        "The most dangerous animal on Earth isn't a shark, a lion, or a poisonous snake - it's a mosquito no bigger than your fingernail."
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Make statements that surprise or challenge readers</li>
+                        <li>Back up bold statements with evidence in your writing</li>
+                        <li>Use confident, clear language</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="lead-card">
+                <h3 class="card-title">
+                    <span class="icon">🎯</span>
+                    Personal Connection
+                </h3>
+                <p class="description">Connect your topic directly to your readers' lives, experiences, or things they care about.</p>
+                <div class="examples-container">
+                    <div class="weak-example">
+                        <div class="weak-label">❌ Weak Lead:</div>
+                        <div class="example-text">"Water pollution is a problem in many places."</div>
+                    </div>
+                    <div class="strong-example">
+                        <div class="strong-label">✅ Strong Personal Connection Hook:</div>
+                        <div class="example-text">"The next time you turn on your kitchen faucet to fill a glass with clean, clear water, remember that 2 billion people around the world - that's 1 in every 4 people - can't do what you just did."</div>
+                    </div>
+                    <div class="hook-showcase">
+                        "Right now, as you're reading this sentence, your amazing brain is firing about 100 billion electrical signals to help you understand these words."
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Use "you," "your," or "imagine you" to speak directly to readers</li>
+                        <li>Reference common experiences readers can relate to</li>
+                        <li>Help readers see why your topic matters to them</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+                        "The ground shook violently as the massive T-Rex took another thundering step toward the terrified paleontologists hiding behind the overturned jeep."
+                    </div>
+                </div>
+                <div class="writing-tips">
+                    <div class="tips-title">
+                        💡 Writing Tips:
+                    </div>
+                    <ul class="tip-list">
+                        <li>Use vivid describing words (adjectives)</li>
+                        <li>Appeal to the five senses when possible</li>
+                        <li>Make readers feel like they're watching a movie</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="lead-card">
+                <h3 class="card-title">
+                    <span class="icon">💭</span>
+                    "Imagine If..." Scenarios
+                </h3>
+                <p class="description">Ask readers to imagine themselves in a situation or think about a "what if" scenario related to your topic.</p>
+                <div class="examples-container">
+                    <div class="weak-example">
+                        <div class="weak-label">❌ Weak Lead:</div>
+                        <div class="example-text">"The human body has many systems."</div>
+                    </div>
+                    <div class="strong-example">
+                        <div class="strong-label">✅ Strong Scenario Hook:</div>
+                        <div class="example-text">"Imagine if your heart stopped beating for just 10 seconds. Your brain would immediately start sending panic signals, your vision would blur, and you'd feel dizzy as your body desperately tries to survive."</div>
+                    </div>
+                    <div class="hook-showcase">

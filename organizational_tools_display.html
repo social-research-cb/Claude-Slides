@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizational Tools</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .tool-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 5px solid #9b59b6;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(155, 89, 182, 0.1) 0%, transparent 70%);
+            transition: all 0.3s ease;
+        }
+        
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .tool-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+        
+        .card-title {
+            font-size: 1.6em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .icon {
+            font-size: 1.8em;
+        }
+        
+        .description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .example-visual {
+            background: white;
+            border: 2px solid #9b59b6;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .toc-example {
+            border-left: 3px solid #3498db;
+            padding-left: 15px;
+        }
+        
+        .toc-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px dotted #bdc3c7;
+            font-weight: 500;
+        }
+        
+        .toc-item:last-child {
+            border-bottom: none;
+        }
+        
+        .toc-chapter {
+            color: #2c3e50;
+        }
+        
+        .toc-page {
+            color: #7f8c8d;
+            font-weight: normal;
+        }
+        
+        .index-example {
+            column-count: 2;
+            column-gap: 20px;
+            font-size: 0.9em;
+        }
+        
+        .index-entry {
+            margin-bottom: 5px;
+            break-inside: avoid;
+        }
+        
+        .index-main {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .index-pages {
+            color: #7f8c8d;
+        }
+        
+        .glossary-example {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        
+        .glossary-term {
+            font-weight: bold;
+            color: #8e44ad;
+            margin-bottom: 5px;
+        }
+        
+        .glossary-definition {
+            color: #555;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 2px solid #ecf0f1;
+        }
+        
+        .bibliography-example {
+            font-size: 0.9em;
+        }
+        
+        .bib-entry {
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            border-left: 3px solid #27ae60;
+        }
+        
+        .author {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .title {
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        
+        .publication {
+            color: #555;
+        }
+        
+        .why-important {
+            background: #e8f5e8;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .why-title {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+        
+        .research-tip {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .tip-title {
+            font-weight: bold;
+            color: #d68910;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .index-example {
+                column-count: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Organizational Tools</h1>
+            <p class="subtitle">Essential features that help readers navigate and research information</p>
+        </div>
+        
+        <div class="tools-grid">
+            <div class="tool-card">
+                <h3 class="card-title">
+                    <span class="icon">📋</span>
+                    Table of Contents
+                </h3>
+                <p class="description">A roadmap at the beginning of a book that lists all chapters, sections, and their page numbers in order.</p>
+                <div class="example-visual">
+                    <div class="toc-example">
+                        <h4 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Ocean Animals</h4>
+                        <div class="toc-item">
+                            <span class="toc-chapter">Chapter 1: Life in the Deep</span>
+                            <span class="toc-page">Page 5</span>
+                        </div>
+                        <div class="toc-item">
+                            <span class="toc-chapter">Chapter 2: Coral Reef Communities</span>
+                            <span class="toc-page">Page 23</span>
+                        </div>
+                        <div class="toc-item">
+                            <span class="toc-chapter">Chapter 3: Ocean Giants</span>
+                            <span class="toc-page">Page 41</span>
+                        </div>
+                        <div class="toc-item">
+                            <span class="toc-chapter">Chapter 4: Protecting Our Seas</span>
+                            <span class="toc-page">Page 58</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Helps you quickly find the exact information you need without flipping through every page!
+                </div>
+                <div class="research-tip">
+                    <div class="tip-title">
+                        💡 Research Tip:
+                    </div>
+                    Use the table of contents first to plan your reading and identify the most relevant chapters for your project.
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <h3 class="card-title">
+                    <span class="icon">🔍</span>
+                    Index
+                </h3>
+                <p class="description">An alphabetical list at the back of a book that shows specific topics and exactly which pages discuss them.</p>
+                <div class="example-visual">
+                    <h4 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Index</h4>
+                    <div class="index-example">
+                        <div class="index-entry">
+                            <span class="index-main">Dolphins</span>
+                            <span class="index-pages"> 12, 34, 67-69</span>
+                        </div>
+                        <div class="index-entry">
+                            <span class="index-main">Food chains</span>
+                            <span class="index-pages"> 15-18, 45</span>
+                        </div>
+                        <div class="index-entry">
+                            <span class="index-main">Great white shark</span>
+                            <span class="index-pages"> 28-30, 71</span>
+                        </div>
+                        <div class="index-entry">
+                            <span class="index-main">Ocean zones</span>
+                            <span class="index-pages"> 8-11, 52</span>
+                        </div>
+                        <div class="index-entry">
+                            <span class="index-main">Plankton</span>
+                            <span class="index-pages"> 14, 22, 43</span>
+                        </div>
+                        <div class="index-entry">
+                            <span class="index-main">Whales</span>
+                            <span class="index-pages"> 41-48, 72</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Perfect for finding specific facts or details when you know exactly what you're looking for!
+                </div>
+                <div class="research-tip">
+                    <div class="tip-title">
+                        💡 Research Tip:
+                    </div>
+                    Check the index for keywords from your research question - it's like having a search engine for the book!
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <h3 class="card-title">
+                    <span class="icon">📖</span>
+                    Glossary
+                </h3>
+                <p class="description">A mini-dictionary that defines important or difficult words used in the book, usually found at the back.</p>
+                <div class="example-visual">
+                    <h4 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Glossary</h4>
+                    <div class="glossary-example">
+                        <div class="glossary-term">Camouflage</div>
+                        <div class="glossary-definition">The ability of animals to blend in with their surroundings to hide from predators or prey.</div>
+                        
+                        <div class="glossary-term">Ecosystem</div>
+                        <div class="glossary-definition">A community of living things and their environment working together as a system.</div>
+                        
+                        <div class="glossary-term">Migration</div>
+                        <div class="glossary-definition">The seasonal movement of animals from one place to another in search of food, water, or suitable breeding conditions.</div>
+                        
+                        <div class="glossary-term">Predator</div>
+                        <div class="glossary-definition">An animal that hunts and kills other animals for food.</div>
+                    </div>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Builds your vocabulary and helps you understand complex science terms without stopping to look them up elsewhere.
+                </div>
+                <div class="research-tip">
+                    <div class="tip-title">
+                        💡 Research Tip:
+                    </div>
+                    Read through the glossary before starting the book to preview important vocabulary you'll encounter.
+                </div>
+            </div>
+            
+            <div class="tool-card">
+                <h3 class="card-title">
+                    <span class="icon">📚</span>
+                    Bibliography
+                </h3>
+                <p class="description">A list of all the sources (books, websites, articles) the author used to research and write the book.</p>
+                <div class="example-visual">
+                    <h4 style="text-align: center; margin-bottom: 15px; color: #2c3e50;">Bibliography</h4>
+                    <div class="bibliography-example">
+                        <div class="bib-entry">
+                            <div class="author">Johnson, Maria.</div>
+                            <div class="title">"Whale Migration Patterns in the Pacific."</div>
+                            <div class="publication">Ocean Science Journal, 2023.</div>
+                        </div>
+                        <div class="bib-entry">
+                            <div class="author">National Geographic Society.</div>
+                            <div class="title">"Coral Reef Protection Guide."</div>
+                            <div class="publication">www.nationalgeographic.com, 2024.</div>
+                        </div>
+                        <div class="bib-entry">
+                            <div class="author">Rodriguez, Carlos.</div>
+                            <div class="title">Deep Sea Creatures: A Complete Guide.</div>
+                            <div class="publication">Ocean Press, 2022.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Shows you where the information came from and gives you more sources to explore for your own research!
+                </div>
+                <div class="research-tip">
+                    <div class="tip-title">
+                        💡 Research Tip:
+                    </div>
+                    Use the bibliography to find additional reliable sources for your own research projects.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

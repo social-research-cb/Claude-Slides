@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Elements</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 15px;
+            color: white;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2em;
+            margin-top: 10px;
+            opacity: 0.9;
+        }
+        
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .example-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            border-left: 5px solid #e67e22;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .example-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(230, 126, 34, 0.1) 0%, transparent 70%);
+            transition: all 0.3s ease;
+        }
+        
+        .example-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+        
+        .example-card:hover::before {
+            top: -25%;
+            right: -25%;
+        }
+        
+        .card-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .icon {
+            font-size: 1.5em;
+        }
+        
+        .description {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .example-visual {
+            background: white;
+            border: 2px dashed #e67e22;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .sample-heading {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 5px;
+        }
+        
+        .sample-subheading {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #7f8c8d;
+            margin: 15px 0 10px 0;
+        }
+        
+        .sample-chart {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(45deg, #3498db, #2980b9);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin: 10px 0;
+        }
+        
+        .sample-timeline {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #ecf0f1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .timeline-point {
+            background: #e74c3c;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 50%;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+        
+        .timeline-line {
+            flex: 1;
+            height: 3px;
+            background: #bdc3c7;
+            margin: 0 10px;
+        }
+        
+        .sample-map {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(135deg, #27ae60, #2ecc71);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-marker {
+            position: absolute;
+            top: 30%;
+            left: 40%;
+            width: 20px;
+            height: 20px;
+            background: #e74c3c;
+            border-radius: 50% 50% 50% 0;
+            transform: rotate(-45deg);
+        }
+        
+        .sample-diagram {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: #f39c12;
+            padding: 20px;
+            border-radius: 8px;
+            color: white;
+        }
+        
+        .diagram-part {
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .diagram-arrow {
+            font-size: 1.5em;
+        }
+        
+        .photo-placeholder {
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.1em;
+            position: relative;
+        }
+        
+        .camera-icon {
+            font-size: 2em;
+            opacity: 0.7;
+        }
+        
+        .why-important {
+            background: #e8f5e8;
+            border-left: 4px solid #27ae60;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .why-title {
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .examples-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .sample-timeline {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .timeline-line {
+                width: 3px;
+                height: 20px;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>👁️ Visual Elements</h1>
+            <p class="subtitle">Text features that help readers see and understand information</p>
+        </div>
+        
+        <div class="examples-grid">
+            <div class="example-card">
+                <h3 class="card-title">
+                    <span class="icon">📑</span>
+                    Headings & Subheadings
+                </h3>
+                <p class="description">Titles and subtitles that organize information into sections and help readers navigate the text.</p>
+                <div class="example-visual">
+                    <div class="sample-heading">The Solar System</div>
+                    <div class="sample-subheading">Inner Planets</div>
+                    <p>Mercury, Venus, Earth, and Mars...</p>
+                    <div class="sample-subheading">Outer Planets</div>
+                    <p>Jupiter, Saturn, Uranus, and Neptune...</p>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Headings help readers scan and find specific information quickly, like using a roadmap for reading.
+                </div>
+            </div>
+            
+            <div class="example-card">
+                <h3 class="card-title">
+                    <span class="icon">📊</span>
+                    Charts & Graphs
+                </h3>
+                <p class="description">Visual displays of data that make numbers and comparisons easy to understand at a glance.</p>
+                <div class="example-visual">
+                    <div class="sample-chart">
+                        📊 Favorite School Subjects<br>
+                        Math: 25% | Science: 35% | Art: 40%
+                    </div>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Charts turn boring numbers into visual stories that are easier to understand and remember.
+                </div>
+            </div>
+            
+            <div class="example-card">
+                <h3 class="card-title">
+                    <span class="icon">⏰</span>
+                    Timelines
+                </h3>
+                <p class="description">Visual representations of events in chronological order that show how things happened over time.</p>
+                <div class="example-visual">
+                    <div class="sample-timeline">
+                        <div class="timeline-point">1969</div>
+                        <div class="timeline-line"></div>
+                        <div class="timeline-point">1981</div>
+                        <div class="timeline-line"></div>
+                        <div class="timeline-point">2020</div>
+                    </div>
+                    <p style="text-align: center; margin-top: 10px; font-size: 0.9em;">
+                        Moon Landing → Space Shuttle → Mars Rover
+                    </p>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Timelines help readers see the order of events and understand how history unfolds.
+                </div>
+            </div>
+            
+            <div class="example-card">
+                <h3 class="card-title">
+                    <span class="icon">🗺️</span>
+                    Maps & Diagrams
+                </h3>
+                <p class="description">Visual representations of places, processes, or how things work that show spatial relationships.</p>
+                <div class="example-visual">
+                    <div class="sample-map">
+                        🗺️ United States Map
+                        <div class="map-marker"></div>
+                    </div>
+                    <div class="sample-diagram">
+                        <div class="diagram-part">Seed</div>
+                        <div class="diagram-arrow">→</div>
+                        <div class="diagram-part">Sprout</div>
+                        <div class="diagram-arrow">→</div>
+                        <div class="diagram-part">Plant</div>
+                    </div>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Maps and diagrams show relationships and processes that would be hard to explain with words alone.
+                </div>
+            </div>
+            
+            <div class="example-card">
+                <h3 class="card-title">
+                    <span class="icon">📷</span>
+                    Photos & Captions
+                </h3>
+                <p class="description">Real images with explanatory text that provide visual evidence and help readers connect to the topic.</p>
+                <div class="example-visual">
+                    <div class="photo-placeholder">
+                        <span class="camera-icon">📸</span>
+                    </div>
+                    <p style="font-style: italic; margin-top: 10px; font-size: 0.9em;">
+                        <strong>Caption:</strong> A polar bear mother teaches her cubs to hunt on the Arctic ice in northern Canada.
+                    </p>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Photos make abstract concepts real and captions provide crucial context that readers might miss.
+                </div>
+            </div>
+            
+            <div class="example-card">
+                <h3 class="card-title">
+                    <span class="icon">🏷️</span>
+                    Labels
+                </h3>
+                <p class="description">Words that identify specific parts of images, diagrams, or maps to help readers understand details.</p>
+                <div class="example-visual">
+                    <div style="position: relative; background: #ecf0f1; padding: 20px; border-radius: 8px;">
+                        <div style="width: 100px; height: 100px; background: #f39c12; border-radius: 50%; margin: 0 auto; position: relative;">
+                            <div style="position: absolute; top: -10px; left: -30px; background: white; padding: 5px 8px; border: 1px solid #bdc3c7; border-radius: 4px; font-size: 0.8em;">Corona</div>
+                            <div style="position: absolute; bottom: -10px; right: -30px; background: white; padding: 5px 8px; border: 1px solid #bdc3c7; border-radius: 4px; font-size: 0.8em;">Core</div>
+                        </div>
+                        <p style="text-align: center; margin-top: 15px; font-weight: bold;">The Sun</p>
+                    </div>
+                </div>
+                <div class="why-important">
+                    <div class="why-title">Why It's Important:</div>
+                    Labels help readers identify specific parts and build precise vocabulary about complex topics.
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
